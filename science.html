@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科普知识 - 农业古籍数智转型下的文旅新模式</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
+    rel="stylesheet">
+  <!-- 备用字体方案 -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap');
+
+    /* 备用字体 */
+    .font-inter {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .font-chinese {
+      font-family: 'ZCOOL XiaoWei', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2E7D32',
+            secondary: '#8D6E63',
+            accent: '#FF9800',
+            light: '#F1F8E9',
+            dark: '#1B5E20',
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            chinese: ['ZCOOL XiaoWei', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+
+  <style>
+    .bg-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232e7d32' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-light text-dark antialiased">
+  <!-- 导航栏 -->
+  <header id="navbar"
+    class="fixed w-full z-50 transition-all duration-500 bg-gradient-to-r from-dark/90 to-primary/90 bg-blur text-white shadow-lg">
+    <nav class="container mx-auto px-4 py-3">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+          <div class="relative">
+            <i class="fa fa-leaf text-2xl text-accent animate-spin-slow"></i>
+            <span class="absolute -top-1 -right-1 w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+          </div>
+          <a href="index.html" class="text-xl font-bold tracking-tight font-chinese text-shadow-accent">溯源农韵 智趣文博</a>
+        </div>
+
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+            data-aos="fade-down" data-aos-delay="100">
+            首页
+            <span
+              class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="gallery.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+            data-aos="fade-down" data-aos-delay="200">
+            古籍图像
+            <span
+              class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="science.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+            data-aos="fade-down" data-aos-delay="300">
+            科普知识
+            <span
+              class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="products.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+            data-aos="fade-down" data-aos-delay="400">
+            文创产品
+            <span
+              class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-4 py-12">
+    <section class="mb-16 text-center mt-12" data-aos="fade-up" style="margin-top: 4rem;">
+      <h1 class="text-4xl font-bold mb-6 font-chinese text-primary">农业古籍中的科学智慧</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">探索古代农业文献中蕴含的科学原理与实践智慧</p>
+    </section>
+
+    <section class="mb-16" data-aos="fade-up">
+      <div class="bg-white rounded-xl shadow-lg p-8 mb-8 bg-pattern">
+        <h2 class="text-3xl font-bold mb-6 text-primary font-chinese">传统农业技术</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 text-dark font-chinese">水稻栽培技术</h3>
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="古籍/微信图片_20250726193956.jpg" alt="古代水稻栽培图"
+                class="w-full h-64 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <p class="text-gray-700 mb-4">
+              中国古代农业古籍详细记录了水稻的栽培技术，包括选种、育秧、插秧、田间管理等环节。《陈旉农书》中提到的"用粪犹用药"理念，体现了古人对土壤肥力和作物生长关系的深刻理解。</p>
+            <p class="text-gray-700">古籍中还记载了多种灌溉方法，如辘轳、翻车、筒车等，展现了古代劳动人民的智慧和创造力。</p>
+          </div>
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 text-dark font-chinese">土壤改良方法</h3>
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="古籍/微信图片_20250726194028.jpg" alt="古代土壤改良图"
+                class="w-full h-64 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <p class="text-gray-700 mb-4">
+              《周礼》中记载了"土化之法"，根据土壤性质进行分类并采用不同的改良方法。《农政全书》中详细描述了绿肥作物的种植和使用方法，体现了用地与养地相结合的可持续农业思想。</p>
+            <p class="text-gray-700">古代农民还通过轮作、间作等方式保持土壤肥力，这些方法至今仍有重要的参考价值。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16" data-aos="fade-up">
+      <div class="bg-white rounded-xl shadow-lg p-8 mb-8 bg-pattern">
+        <h2 class="text-3xl font-bold mb-6 text-primary font-chinese">农具与机械</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="科普/曲辕犁.jpg" alt="曲辕犁"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <div class="w-24 h-24 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-wrench text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">曲辕犁</h3>
+            <p class="text-gray-600">唐代发明的曲辕犁，操作轻便，能适应江南水田的耕作需求，是中国农业史上的重要发明。</p>
+          </div>
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="科普/筒车.jpg" alt="筒车"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <div class="w-24 h-24 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-tint text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">筒车</h3>
+            <p class="text-gray-600">利用水力驱动的提水工具，能将低处的水提升到高处农田，体现了古代工匠的聪明才智。</p>
+          </div>
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="科普/风扇车.jpg" alt="风扇车"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <div class="w-24 h-24 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fa fa-leaf text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">风扇车</h3>
+            <p class="text-gray-600">用于清除谷物中的杂质和秕糠，提高了粮食加工的效率和质量。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <!-- AR效果展示区 -->
+    <section class="mb-16" data-aos="fade-up">
+      <div class="bg-white rounded-xl shadow-lg p-8 mb-8 bg-pattern">
+        <h2 class="text-3xl font-bold mb-6 text-primary font-chinese">AR效果展示</h2>
+        <p class="text-gray-600 mb-6">扫描小程序二维码，然后扫描对应图片即可呈现AR效果</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- AR展示项1 -->
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="AR/图1.jpg" alt="AR图片1"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">AR图片1</h3>
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md bg-gray-100 p-2 flex items-center justify-center">
+              <img src="AR/1.jpg" alt="二维码1" class="w-32 h-32 object-contain">
+            </div>
+            <p class="text-gray-600">扫描二维码并按照提示操作</p>
+          </div>
+
+          <!-- AR展示项2 -->
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="AR/图2.jpg" alt="AR图片2"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">AR图片2</h3>
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md bg-gray-100 p-2 flex items-center justify-center">
+              <img src="AR/2.png" alt="二维码2" class="w-32 h-32 object-contain">
+            </div>
+            <p class="text-gray-600">扫描二维码并按照提示操作</p>
+          </div>
+
+          <!-- AR展示项3 -->
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="AR/图3.png" alt="AR图片3"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">AR图片3</h3>
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md bg-gray-100 p-2 flex items-center justify-center">
+              <img src="AR/3.png" alt="二维码3" class="w-32 h-32 object-contain">
+            </div>
+            <p class="text-gray-600">扫描二维码并按照提示操作</p>
+          </div>
+
+          <!-- AR展示项4 -->
+          <div class="text-center">
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md">
+              <img src="AR/图4.jpg" alt="AR图片4"
+                class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-chinese">AR图片4</h3>
+            <div class="mb-4 rounded-lg overflow-hidden shadow-md bg-gray-100 p-2 flex items-center justify-center">
+              <img src="AR/4.jpg" alt="二维码4" class="w-32 h-32 object-contain">
+            </div>
+            <p class="text-gray-600">扫描二维码并按照提示操作</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16" data-aos="fade-up">
+      <div class="bg-white rounded-xl shadow-lg p-8 mb-8 bg-pattern">
+        <h2 class="text-3xl font-bold mb-6 text-primary font-chinese">古籍数字化展示</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div class="rounded-lg overflow-hidden shadow-md transition-transform duration-500 hover:scale-105">
+            <img src="古籍/微信图片_20250726194041.jpg" alt="古籍数字化" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-xl font-semibold mb-2 font-chinese">古籍扫描技术</h3>
+              <p class="text-gray-600 mb-3">采用高精度扫描设备对古籍进行数字化处理，保留原始文献的完整性。</p>
+              <a href="https://zhuanlan.zhihu.com/p/11617589422" target="_blank"
+                class="text-primary hover:underline flex items-center">
+                <i class="fa fa-play-circle mr-2"></i>了解技术原理
+              </a>
+            </div>
+          </div>
+          <div class="rounded-lg overflow-hidden shadow-md transition-transform duration-500 hover:scale-105">
+            <img src="古籍/微信图片_20250726194044.jpg" alt="古籍修复" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-xl font-semibold mb-2 font-chinese">古籍修复工艺</h3>
+              <p class="text-gray-600 mb-3">专业修复师使用传统工艺与现代技术结合，恢复古籍原貌。</p>
+              <a href="https://www.bilibili.com/video/BV19z4y187M1/?vd_source=9beed54baa258eb82e4438432ec6312f"
+                target="_blank" class="text-primary hover:underline flex items-center">
+                <i class="fa fa-play-circle mr-2"></i>观看视频讲解
+              </a>
+            </div>
+          </div>
+          <div class="rounded-lg overflow-hidden shadow-md transition-transform duration-500 hover:scale-105">
+            <img src="古籍/微信图片_20250726194047.jpg" alt="智能识别" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-xl font-semibold mb-2 font-chinese">智能识别系统</h3>
+              <p class="text-gray-600 mb-3">利用AI技术对古籍文字进行识别和整理，提高研究效率。</p>
+              <a href="https://ihanzi.net/ancient-text-analysis-and-recognition/" target="_blank"
+                class="text-primary hover:underline flex items-center">
+                <i class="fa fa-play-circle mr-2"></i>了解技术原理
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 p-6 bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg border border-secondary/20">
+          <h3 class="text-2xl font-semibold mb-4 text-secondary font-chinese">相关资源链接</h3>
+          <ul class="space-y-3">
+            <li>
+              <a href="https://guji.nlc.cn/" target="_blank" class="text-primary hover:underline flex items-center">
+                <i class="fa fa-external-link mr-2"></i>中华古籍智慧化服务平台
+              </a>
+            </li>
+            <li>
+              <a href="https://jsgxgj.nju.edu.cn/#/index" target="_blank"
+                class="text-primary hover:underline flex items-center">
+                <i class="fa fa-external-link mr-2"></i>江苏高校珍贵古籍资源库
+              </a>
+            </li>
+            <li>
+              <a href="https://www.nlc.cn/web/index.shtml" target="_blank"
+                class="text-primary hover:underline flex items-center">
+                <i class="fa fa-external-link mr-2"></i>中国国家图书馆
+              </a>
+            </li>
+            <li>
+              <a href="https://jingdian.ancientbooks.cn/6#/6" target="_blank"
+                class="text-primary hover:underline flex items-center">
+                <i class="fa fa-external-link mr-2"></i>中华经典古籍库
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section data-aos="fade-up">
+      <div class="bg-gradient-to-r from-primary/10 to-accent/10 rounded-xl shadow-lg p-8">
+        <h2 class="text-3xl font-bold mb-6 text-primary font-chinese">现代价值与启示</h2>
+        <p class="text-gray-700 mb-4">
+          农业古籍中蕴含的生态农业理念、可持续发展思想与现代绿色农业理念高度契合。其中记载的传统农业技术，如有机肥料使用、生物防治病虫害、多样化种植等，为解决现代农业面临的环境问题提供了宝贵经验。</p>
+        <p class="text-gray-700 mb-4">通过对农业古籍的数字化保护和智能化研究，我们可以更好地传承和发扬传统农业文化，为现代农业发展提供历史智慧和科技支撑。</p>
+        <div class="mt-6 p-4 bg-white/50 rounded-lg border border-primary/20">
+          <p class="text-gray-800 italic">"农耕文化是中华文明的重要组成部分，农业古籍是这一文化的载体。保护和传承农业古籍，就是保护我们的文化根脉。"</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div class="md:col-span-2">
+          <h3 class="text-2xl font-bold mb-4 font-chinese text-accent">溯源农韵 智趣文博</h3>
+          <p class="text-white/80 mb-4">通过数字化和智能化技术，让古老的农业智慧焕发新的生机，连接过去与未来。</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-white/80 hover:text-accent transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-white/80 hover:text-accent transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-white/80 hover:text-accent transition-colors">
+              <i class="fa fa-bilibili text-xl"></i>
+            </a>
+            <a href="#" class="text-white/80 hover:text-accent transition-colors">
+              <i class="fa fa-github text-xl"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="text-lg font-semibold mb-4">联系方式</h4>
+          <ul class="space-y-2 text-white/80">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker mt-1 mr-2 text-accent"></i>
+              <span>溯源农韵 智趣文博团队</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone mt-1 mr-2 text-accent"></i>
+              <span>+86 10 1234 5678</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-envelope mt-1 mr-2 text-accent"></i>
+              <span>info@agri-heritage.org</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="text-lg font-semibold mb-4">订阅资讯</h4>
+          <p class="text-white/80 mb-4">订阅我们的 newsletter，获取最新资讯</p>
+          <div class="flex">
+            <input type="email" placeholder="您的邮箱"
+              class="bg-white/10 text-white placeholder-white/50 px-3 py-2 rounded-l focus:outline-none focus:ring-1 focus:ring-accent w-full">
+            <button class="bg-accent hover:bg-accent/90 px-4 py-2 rounded-r transition-colors">
+              <i class="fa fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2025 溯源农韵 智趣文博. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 初始化AOS动画库
+    document.addEventListener('DOMContentLoaded', function () {
+      AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+      });
+    });
+  </script>
+</body>
+
+</html>

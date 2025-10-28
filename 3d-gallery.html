@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D展厅 - 古籍珍品数字展</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
+    rel="stylesheet">
+  <!-- 备用字体方案 -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap');
+
+    /* 备用字体 */
+    .font-inter {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .font-chinese {
+      font-family: 'ZCOOL XiaoWei', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    }
+
+    /* 3D展厅特定样式 */
+    .model-card {
+      position: relative;
+      overflow: hidden;
+      height: 400px;
+      cursor: pointer;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      transition: all 0.4s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .model-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .model-card:hover img {
+      transform: scale(1.15);
+    }
+
+    .model-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(46, 125, 50, 0.95), rgba(46, 125, 50, 0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 30px;
+    }
+
+    .model-card:hover .model-overlay {
+      opacity: 1;
+    }
+
+    #viewer {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      z-index: 999;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+    }
+
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 18px;
+      z-index: 1000;
+      text-align: center;
+      font-family: 'ZCOOL XiaoWei', serif;
+    }
+  </style>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8D6E63',
+            secondary: '#2E7D32',
+            accent: '#D4AF37',
+            light: '#F9F5EB',
+            dark: '#2E7D32',
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            chinese: ['ZCOOL XiaoWei', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+</head>
+
+<body class="font-inter bg-light text-secondary antialiased overflow-x-hidden" style="background: #f1f8e9;">
+  <!-- 粒子背景 -->
+  <div id="particles-js" class="fixed inset-0 z-0 opacity-30"></div>
+
+  <!-- 页面内容 -->
+  <div class="relative z-10">
+    <!-- 顶部导航 -->
+    <header
+      class="fixed w-full z-50 transition-all duration-500 bg-gradient-to-r from-secondary/90 to-primary/90 backdrop-blur-md">
+      <nav class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+          <a href="gallery.html" class="flex items-center space-x-3">
+            <i class="fa fa-arrow-left text-2xl text-accent"></i>
+            <span class="text-xl font-bold text-white font-chinese tracking-wider">返回</span>
+          </a>
+          <div class="flex items-center space-x-3">
+            <i class="fa fa-book text-2xl text-accent"></i>
+            <span class="text-xl font-bold text-white font-chinese tracking-wider">3D展厅</span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="pt-24 pb-16">
+      <div class="container mx-auto px-4">
+        <!-- 页面标题 -->
+        <div class="text-center mb-12 scroll-fade-in">
+          <h1 class="text-4xl md:text-5xl font-bold text-secondary mb-4 font-chinese tracking-wider">
+            3D数字展厅
+          </h1>
+          <p class="text-lg text-secondary/70 max-w-2xl mx-auto font-chinese">
+            沉浸式体验农业科技与古籍文化的完美融合，双击模型卡片进入3D交互模式
+          </p>
+        </div>
+
+        <!-- 农业科技3D模型区域 -->
+        <section class="mb-16 scroll-fade-in">
+          <div class="text-center mb-8">
+            <h2
+              class="text-3xl font-bold text-secondary mb-4 font-chinese tracking-wider flex items-center justify-center">
+              <i class="fa fa-cube mr-3 text-accent"></i>
+              农业科技3D模型
+            </h2>
+            <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+            <div class="model-card group" data-model="farm3D/zhineng.glb" data-name="智能溯源仓">
+              <img src="farm3D/zhineng.jpg" alt="智能溯源仓" class="w-full h-full object-cover">
+              <div class="model-overlay">
+                <div class="text-white">
+                  <h3 class="text-2xl font-bold mb-2 font-chinese">智能溯源仓</h3>
+                  <p class="text-base opacity-90">双击进入3D模型</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="model-card group" data-model="farm3D/zhuyun.glb" data-name="竹韵农艺交互桌">
+              <img src="farm3D/zhuyun.jpg" alt="竹韵农艺交互桌" class="w-full h-full object-cover">
+              <div class="model-overlay">
+                <div class="text-white">
+                  <h3 class="text-2xl font-bold mb-2 font-chinese">竹韵农艺交互桌</h3>
+                  <p class="text-base opacity-90">双击进入3D模型</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+      </div>
+    </main>
+
+    <!-- 3D模型查看器 -->
+    <div id="viewer">
+      <div class="loading" id="loading">
+        <div class="text-xl mb-2">正在加载3D模型，请稍候...</div>
+        <div class="text-sm opacity-70">模型文件较大，首次加载可能需要一些时间</div>
+      </div>
+      <model-viewer id="model" camera-controls auto-rotate reveal="auto" loading="eager" shadow-intensity="1"
+        camera-orbit="-45deg 75deg 2.5m"></model-viewer>
+    </div>
+  </div>
+
+  <!-- 必要的脚本库 -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <script>
+    // 初始化粒子背景
+    particlesJS("particles-js", {
+      "particles": {
+        "number": {
+          "value": 80,
+          "density": {
+            "enable": true,
+            "value_area": 800
+          }
+        },
+        "color": {
+          "value": "#D4AF37"
+        },
+        "shape": {
+          "type": "circle",
+          "stroke": {
+            "width": 0,
+            "color": "#2E7D32"
+          },
+          "polygon": {
+            "nb_sides": 5
+          }
+        },
+        "opacity": {
+          "value": 0.5,
+          "random": true,
+          "anim": {
+            "enable": true,
+            "speed": 1,
+            "opacity_min": 0.1,
+            "sync": false
+          }
+        },
+        "size": {
+          "value": 3,
+          "random": true,
+          "anim": {
+            "enable": true,
+            "speed": 2,
+            "size_min": 0.1,
+            "sync": false
+          }
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 150,
+          "color": "#D4AF37",
+          "opacity": 0.2,
+          "width": 1
+        },
+        "move": {
+          "enable": true,
+          "speed": 1,
+          "direction": "none",
+          "random": true,
+          "straight": false,
+          "out_mode": "out",
+          "bounce": false,
+          "attract": {
+            "enable": false,
+            "rotateX": 600,
+            "rotateY": 1200
+          }
+        }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": {
+            "enable": true,
+            "mode": "grab"
+          },
+          "onclick": {
+            "enable": true,
+            "mode": "push"
+          },
+          "resize": true
+        },
+        "modes": {
+          "grab": {
+            "distance": 140,
+            "line_linked": {
+              "opacity": 1
+            }
+          },
+          "bubble": {
+            "distance": 400,
+            "size": 40,
+            "duration": 2,
+            "opacity": 8,
+            "speed": 3
+          },
+          "repulse": {
+            "distance": 200,
+            "duration": 0.4
+          },
+          "push": {
+            "particles_nb": 4
+          },
+          "remove": {
+            "particles_nb": 2
+          }
+        }
+      },
+      "retina_detect": true
+    });
+
+    // 3D模型交互功能
+    const modelCards = document.querySelectorAll('.model-card');
+    const viewer = document.getElementById('viewer');
+    const modelViewer = document.getElementById('model');
+
+    modelCards.forEach(card => {
+      card.addEventListener('dblclick', () => {
+        const src = card.getAttribute('data-model');
+        const name = card.getAttribute('data-name');
+
+        // 显示加载提示
+        document.getElementById('loading').style.display = 'block';
+
+        // 预加载模型
+        modelViewer.setAttribute('src', src);
+        modelViewer.setAttribute('loading', 'eager');
+        modelViewer.setAttribute('alt', name);
+        viewer.style.display = 'block';
+
+        // 监听加载完成事件
+        modelViewer.addEventListener('load', () => {
+          document.getElementById('loading').style.display = 'none';
+        });
+
+        // 监听加载进度
+        modelViewer.addEventListener('progress', (event) => {
+          const progress = event.detail.totalProgress ? Math.round(event.detail.totalProgress * 100) : 0;
+          const loadingEl = document.getElementById('loading');
+          loadingEl.innerHTML = `
+            <div class="text-xl mb-2">正在加载3D模型... ${progress}%</div>
+            <div class="text-sm opacity-70">模型文件较大，请耐心等待</div>
+          `;
+        });
+      });
+    });
+
+    // 双击查看器退出
+    viewer.addEventListener('dblclick', () => {
+      viewer.style.display = 'none';
+      modelViewer.removeAttribute('src');
+    });
+
+    // ESC键退出全屏
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && viewer.style.display === 'block') {
+        viewer.style.display = 'none';
+        modelViewer.removeAttribute('src');
+      }
+    });
+
+    // 滚动触发动画
+    function triggerScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.scroll-fade-in');
+
+      fadeElements.forEach(element => {
+        if (isElementInViewport(element, 100)) {
+          element.classList.add('animate');
+        }
+      });
+    }
+
+    // 检查元素是否在视口内
+    function isElementInViewport(el, offset = 0) {
+      const rect = el.getBoundingClientRect();
+      const windowHeight = (window.innerHeight || document.documentElement.clientHeight);
+
+      return (
+        rect.top <= windowHeight - offset &&
+        rect.bottom >= offset
+      );
+    }
+
+    // 页面加载完成后初始化动画
+    document.addEventListener('DOMContentLoaded', function () {
+      triggerScrollAnimations();
+    });
+
+    // 滚动时触发动画
+    window.addEventListener('scroll', function () {
+      triggerScrollAnimations();
+    });
+  </script>
+</body>
+
+</html>
+</body>
+
+</html>

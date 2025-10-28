@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>溯源农韵 智趣文博 - 农业古籍数智转型下的文旅新模式</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
+    rel="stylesheet">
+  <!-- 备用字体方案 -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=ZCOOL+XiaoWei&display=swap');
+
+    /* 备用字体 */
+    .font-inter {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .font-chinese {
+      font-family: 'ZCOOL XiaoWei', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2E7D32', // 主色调：代表农业的绿色
+            secondary: '#8D6E63', // 辅助色：代表文化的棕色
+            accent: '#FF9800', // 强调色：代表活力的橙色
+            light: '#F1F8E9', // 浅色背景
+            dark: '#1B5E20', // 深色文本
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+            chinese: ['ZCOOL XiaoWei', 'serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 2s linear infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'bounce-slow': 'bounce 3s infinite',
+            'spin-slow': 'spin 8s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .sector {
+        transition: all 0.5s ease;
+        opacity: 0;
+        transform: scale(1);
+      }
+      .sector:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.25);
+      }
+      .text-shadow-xl {
+        text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      }
+      .text-shadow-green {
+        text-shadow: 0 0 5px rgba(46, 125, 50, 0.5), 0 0 10px rgba(46, 125, 50, 0.3);
+      }
+      .text-shadow-accent {
+        text-shadow: 0 0 5px rgba(255, 152, 0, 0.5), 0 0 10px rgba(255, 152, 0, 0.3);
+      }
+      .transition-custom {
+        transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .scale-up-center {
+        transform: scale(1);
+        transition: transform 0.3s ease-in-out;
+      }
+      .scale-up-center:hover {
+        transform: scale(1.05);
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .carousel-slide {
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+      }
+      .carousel-slide.active {
+        opacity: 1;
+        z-index: 1;
+      }
+      .bg-gradient-custom {
+        background: linear-gradient(135deg, rgba(46, 125, 50, 0.9) 0%, rgba(27, 94, 32, 0.9) 100%);
+      }
+      .bg-shimmer {
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+        background-size: 200% 100%;
+        animation: shimmer 2s linear infinite;
+      }
+      .perspective {
+        perspective: 1000px;
+      }
+      .preserve-3d {
+        transform-style: preserve-3d;
+      }
+      .backface-hidden {
+        backface-visibility: hidden;
+      }
+      .rotate-y-180 {
+        transform: rotateY(180deg);
+      }
+      .clip-hexagon {
+        clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      }
+      .clip-diamond {
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      }
+      .clip-circle {
+        clip-path: circle(50% at 50% 50%);
+      }
+      .clip-pentagon {
+        clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+      }
+      .clip-triangle {
+        clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      }
+      .mask-image {
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0));
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0));
+      }
+      .filter-sepia {
+        filter: sepia(0.3);
+      }
+      .filter-vintage {
+        filter: sepia(0.3) contrast(1.1) brightness(1.1) saturate(1.3);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-inter bg-light text-dark antialiased overflow-x-hidden">
+  <!-- 返回顶部按钮 -->
+  <button id="back-to-top"
+    class="fixed bottom-8 right-8 z-50 bg-primary hover:bg-dark text-white p-3 rounded-full shadow-lg transition-all duration-300 transform translate-y-20 opacity-0 focus:outline-none group">
+    <i class="fa fa-arrow-up text-xl group-hover:animate-bounce"></i>
+  </button>
+  <!-- 粒子背景 -->
+  <div id="particles-js" class="fixed inset-0 z-0 opacity-20"></div>
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-500">
+    <nav class="bg-gradient-to-r from-dark/90 to-primary/90 bg-blur text-white shadow-md">
+      <div class="container mx-auto px-4 py-3">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <div class="relative">
+              <i class="fa fa-leaf text-2xl text-accent animate-spin-slow"></i>
+              <span class="absolute -top-1 -right-1 w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+            </div>
+            <span class="text-xl font-bold tracking-tight font-chinese text-shadow-accent">溯源农韵 智趣文博</span>
+          </div>
+
+          <!-- 桌面导航 -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="#home" class="nav-link font-medium hover:text-accent transition-custom relative group"
+              data-aos="fade-down" data-aos-delay="100">
+              首页
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="gallery.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+              data-aos="fade-down" data-aos-delay="200">
+              古籍图像
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="science.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+              data-aos="fade-down" data-aos-delay="300">
+              科普知识
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="products.html" class="nav-link font-medium hover:text-accent transition-custom relative group"
+              data-aos="fade-down" data-aos-delay="400">
+              文创产品
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#footer" class="nav-link font-medium hover:text-accent transition-custom relative group"
+              data-aos="fade-down" data-aos-delay="500">
+              关于我们
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <div class="relative" id="desktop-search-container">
+              <button id="desktop-search-btn"
+                class="bg-accent hover:bg-accent/90 text-white px-4 py-2 rounded-full transition-custom transform hover:scale-110 hover:shadow-lg"
+                data-aos="fade-down" data-aos-delay="500">
+                <span class="relative inline-block">
+                  <i class="fa fa-search mr-1"></i> 搜索
+                  <span class="absolute inset-0 bg-shimmer"></span>
+                </span>
+              </button>
+              <div id="desktop-search-box"
+                class="absolute right-0 top-12 w-80 bg-white rounded-lg shadow-xl p-4 hidden z-50">
+                <div class="relative">
+                  <input type="text" id="desktop-search-input" placeholder="搜索古籍、科普知识、文创产品..."
+                    class="w-full bg-gray-100 text-gray-800 placeholder-gray-500 px-4 py-2 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-300">
+                  <button id="desktop-search-submit"
+                    class="absolute right-3 top-1/2 transform -translate-y-1/2 text-accent hover:text-dark">
+                    <i class="fa fa-search"></i>
+                  </button>
+                </div>
+                <div id="desktop-search-results" class="mt-4 max-h-60 overflow-y-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 移动端菜单按钮 -->
+          <button id="menu-toggle" class="md:hidden text-white text-xl relative group">
+            <i class="fa fa-bars transition-transform duration-300 group-hover:rotate-90"></i>
+            <span
+              class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu"
+        class="md:hidden hidden bg-gradient-to-b from-primary/95 to-dark/95 bg-blur transform transition-all duration-500 ease-in-out">
+        <div class="container mx-auto px-4 py-3 space-y-4">
+          <a href="#home"
+            class="block font-medium hover:text-accent transition-custom relative group pl-2 border-l-2 border-transparent hover:border-accent">
+            <div class="flex items-center">
+              <i class="fa fa-home mr-2 text-accent"></i>
+              <span>首页</span>
+            </div>
+            <span class="block h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-1/4 mt-1"></span>
+          </a>
+          <a href="gallery.html"
+            class="block font-medium hover:text-accent transition-custom relative group pl-2 border-l-2 border-transparent hover:border-accent">
+            <div class="flex items-center">
+              <i class="fa fa-book mr-2 text-accent"></i>
+              <span>古籍图像</span>
+            </div>
+            <span class="block h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-1/4 mt-1"></span>
+          </a>
+          <a href="science.html"
+            class="block font-medium hover:text-accent transition-custom relative group pl-2 border-l-2 border-transparent hover:border-accent">
+            <div class="flex items-center">
+              <i class="fa fa-flask mr-2 text-accent"></i>
+              <span>科普知识</span>
+            </div>
+            <span class="block h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-1/4 mt-1"></span>
+          </a>
+          <a href="products.html"
+            class="block font-medium hover:text-accent transition-custom relative group pl-2 border-l-2 border-transparent hover:border-accent">
+            <div class="flex items-center">
+              <i class="fa fa-shopping-bag mr-2 text-accent"></i>
+              <span>文创产品</span>
+            </div>
+            <span class="block h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-1/4 mt-1"></span>
+          </a>
+          <a href="#footer"
+            class="block font-medium hover:text-accent transition-custom relative group pl-2 border-l-2 border-transparent hover:border-accent">
+            <div class="flex items-center">
+              <i class="fa fa-info-circle mr-2 text-accent"></i>
+              <span>关于我们</span>
+            </div>
+            <span class="block h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-1/4 mt-1"></span>
+          </a>
+          <div class="relative mt-4">
+            <input type="text" id="mobile-search-input" placeholder="搜索内容..."
+              class="w-full bg-white/20 text-white placeholder-white/70 px-4 py-2 pr-10 rounded-full focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-300 focus:bg-white/30">
+            <button id="mobile-search-submit" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-white">
+              <i class="fa fa-search"></i>
+            </button>
+            <div id="mobile-search-results"
+              class="absolute top-12 left-0 right-0 bg-white rounded-lg shadow-xl p-4 hidden z-50 max-h-60 overflow-y-auto">
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="carousel-container relative h-full w-full">
+        <div class="carousel-slide active">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark/80 to-primary/70 z-10"></div>
+          <img src="古籍/微信图片_20250726193956.jpg" alt="农业古籍与古迹背景"
+            class="w-full h-full object-cover transform scale-110 transition-transform duration-10000 ease-linear">
+        </div>
+        <div class="carousel-slide">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark/80 to-primary/70 z-10"></div>
+          <img src="古籍/微信图片_20250726194028.jpg" alt="古代灌溉工程"
+            class="w-full h-full object-cover transform scale-110 transition-transform duration-10000 ease-linear">
+        </div>
+        <div class="carousel-slide">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark/80 to-primary/70 z-10"></div>
+          <img src="古籍/微信图片_20250726194031.jpg" alt="云南哈尼梯田"
+            class="w-full h-full object-cover transform scale-110 transition-transform duration-10000 ease-linear">
+        </div>
+        <div class="carousel-slide">
+          <div class="absolute inset-0 bg-gradient-to-r from-dark/80 to-primary/70 z-10"></div>
+          <img src="古籍/微信图片_20250726194035.jpg" alt="传统农书展示"
+            class="w-full h-full object-cover transform scale-110 transition-transform duration-10000 ease-linear">
+        </div>
+      </div>
+    </div>
+
+    <!-- 装饰元素 -->
+    <div class="absolute top-0 left-0 w-full h-full pointer-events-none z-5">
+      <div class="absolute top-10 left-10 w-32 h-32 border-2 border-accent/30 rounded-full animate-pulse-slow"></div>
+      <div class="absolute bottom-20 right-20 w-24 h-24 border border-white/20 rounded-full animate-float"></div>
+      <div class="absolute top-1/3 right-1/4 w-16 h-16 bg-accent/10 rounded-full animate-bounce-slow"></div>
+    </div>
+
+    <!-- 轮播控制 -->
+    <div class="absolute inset-0 z-10 flex items-center justify-between px-6">
+      <button id="prev-slide"
+        class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white/30 transition-custom transform hover:scale-110 hover:shadow-lg">
+        <i class="fa fa-angle-left text-xl"></i>
+      </button>
+      <button id="next-slide"
+        class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white/30 transition-custom transform hover:scale-110 hover:shadow-lg">
+        <i class="fa fa-angle-right text-xl"></i>
+      </button>
+    </div>
+
+    <!-- 轮播指示器 -->
+    <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 flex space-x-3">
+      <button
+        class="carousel-indicator w-4 h-4 rounded-full bg-white/30 hover:bg-white transition-custom active overflow-hidden relative group"
+        data-index="0">
+        <span
+          class="absolute inset-0 bg-accent scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full"></span>
+      </button>
+      <button
+        class="carousel-indicator w-4 h-4 rounded-full bg-white/30 hover:bg-white transition-custom overflow-hidden relative group"
+        data-index="1">
+        <span
+          class="absolute inset-0 bg-accent scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full"></span>
+      </button>
+      <button
+        class="carousel-indicator w-4 h-4 rounded-full bg-white/30 hover:bg-white transition-custom overflow-hidden relative group"
+        data-index="2">
+        <span
+          class="absolute inset-0 bg-accent scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full"></span>
+      </button>
+      <button
+        class="carousel-indicator w-4 h-4 rounded-full bg-white/30 hover:bg-white transition-custom overflow-hidden relative group"
+        data-index="3">
+        <span
+          class="absolute inset-0 bg-accent scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full"></span>
+      </button>
+    </div>
+
+    <div class="container mx-auto px-4 z-20 text-center" data-aos="fade-up" data-aos-duration="1000">
+      <h1 class="text-[clamp(2.5rem,5vw,4.5rem)] font-bold font-chinese text-white leading-tight mb-6 text-shadow-xl">
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="100">溯</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="200">源</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="300">农</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="400">韵</span>
+        <span class="inline-block mx-4" data-aos="fade-down" data-aos-delay="500">·</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="600">智</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="700">趣</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="800">文</span>
+        <span class="inline-block" data-aos="fade-down" data-aos-delay="900">博</span>
+      </h1>
+      <p class="text-[clamp(1.2rem,2vw,1.6rem)] text-white/90 max-w-3xl mx-auto mb-10 text-shadow-lg" data-aos="fade-up"
+        data-aos-delay="1000">
+        探索农业古籍中的智慧，感受传统文化与现代科技的完美融合，开启一场穿越时空的文旅之旅
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4" data-aos="fade-up" data-aos-delay="1200">
+        <a href="#collections"
+          class="group relative overflow-hidden rounded-full bg-accent hover:bg-accent/90 text-white px-8 py-4 text-lg font-semibold transition-all duration-500 transform hover:scale-105 hover:shadow-[0_0_30px_rgba(255,152,0,0.6)] inline-flex items-center justify-center">
+          <span class="relative z-10 flex items-center justify-center">
+            开始探索 <i class="fa fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+          </span>
+          <span
+            class="absolute inset-0 bg-shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
+        </a>
+        <button
+          class="bg-white/20 hover:bg-white/30 text-white border border-white/40 px-8 py-3 rounded-full text-lg font-semibold transition-custom backdrop-blur-sm hover:shadow-lg group">
+          <i class="fa fa-play-circle mr-2 group-hover:scale-110 transition-transform inline-block"></i> 观看介绍
+        </button>
+      </div>
+
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2" data-aos="fade-up" data-aos-delay="1400">
+        <a href="#collections" class="text-white/80 hover:text-white transition-custom group relative">
+          <div
+            class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/20 transition-custom">
+            <i class="fa fa-angle-down text-2xl animate-bounce"></i>
+          </div>
+          <div
+            class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-accent/20 rounded-full filter blur-md animate-pulse">
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据统计 -->
+  <section class="py-16 bg-gradient-to-r from-primary to-dark text-white relative overflow-hidden">
+    <!-- 背景装饰 -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-accent rounded-full filter blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary rounded-full filter blur-3xl"></div>
+    </div>
+
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div
+          class="p-6 rounded-xl bg-gradient-to-br from-primary/70 to-dark/70 backdrop-blur-sm hover:from-primary/90 hover:to-dark/90 transition-custom transform hover:scale-105 hover:shadow-lg border border-white/10 group relative overflow-hidden"
+          data-aos="fade-up" data-aos-delay="100">
+          <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="relative z-10">
+            <div
+              class="w-16 h-16 mx-auto rounded-full bg-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa fa-book text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-3xl font-bold mb-2 font-chinese text-shadow-accent" id="counter-books">0</h3>
+            <p class="text-white/80 group-hover:text-white transition-colors">底蕴丰富共藏有160万册各类古籍</p>
+          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-12 h-12 bg-accent/20 rounded-full filter blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+          </div>
+        </div>
+        <div
+          class="p-6 rounded-xl bg-gradient-to-br from-primary/70 to-dark/70 backdrop-blur-sm hover:from-primary/90 hover:to-dark/90 transition-custom transform hover:scale-105 hover:shadow-lg border border-white/10 group relative overflow-hidden"
+          data-aos="fade-up" data-aos-delay="200">
+          <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="relative z-10">
+            <div
+              class="w-16 h-16 mx-auto rounded-full bg-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa fa-users text-2xl text-accent"></i>
+            </div>
+            <h3 class="text-3xl font-bold mb-2 font-chinese text-shadow-accent" id="counter-images">10,000+</h3>
+            <p class="text-white/80 group-hover:text-white transition-colors">团队十余人耗费一年心血收集10000多张图片并进行整理分类</p>
+          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-12 h-12 bg-accent/20 rounded-full filter blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+          </div>
+        </div>
+        <div
+          class="p-6 rounded-xl bg-gradient-to-br from-primary/70 to-dark/70 backdrop-blur-sm hover:from-primary/90 hover:to-dark/90 transition-custom transform hover:scale-105 hover:shadow-lg border border-white/10 group relative overflow-hidden"
+          data-aos="fade-up" data-aos-delay="300">
+          <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="relative z-10">
+            <div
+              class="w-16 h-16 mx-auto rounded-full bg-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa fa-info-circle text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-3xl font-bold mb-2 font-chinese text-shadow-accent" id="counter-articles">0</h3>
+            <p class="text-white/80 group-hover:text-white transition-colors">文化古都存在300项人类非物质文化遗产代表作</p>
+          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-12 h-12 bg-accent/20 rounded-full filter blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+          </div>
+        </div>
+        <div
+          class="p-6 rounded-xl bg-gradient-to-br from-primary/70 to-dark/70 backdrop-blur-sm hover:from-primary/90 hover:to-dark/90 transition-custom transform hover:scale-105 hover:shadow-lg border border-white/10 group relative overflow-hidden"
+          data-aos="fade-up" data-aos-delay="400">
+          <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          </div>
+          <div class="relative z-10">
+            <div
+              class="w-16 h-16 mx-auto rounded-full bg-accent/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <i class="fa fa-users text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-3xl font-bold mb-2 font-chinese text-shadow-accent" id="counter-visitors">0</h3>
+            <p class="text-white/80 group-hover:text-white transition-colors">携履金陵拥有631部国家珍贵古籍</p>
+          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-12 h-12 bg-accent/20 rounded-full filter blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态圆形展示区域 -->
+  <section id="dynamic-circle" class="py-20 bg-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 text-primary"> </h2>
+
+      <div class="flex flex-col lg:flex-row items-center gap-12">
+        <!-- 圆形图片区域 -->
+        <div class="relative w-full max-w-md aspect-square mx-auto">
+          <div id="circle-container"
+            class="relative w-full h-full transition-transform duration-1000 ease-out transform-origin-center">
+            <!-- 主体图片 -->
+            <img src="转盘.jpg" alt=" " class="w-full h-full object-cover object-center rounded-full shadow-xl">
+
+            <!-- 扇形交互区域 -->
+            <div class="absolute inset-0 rounded-full">
+              <!-- 扇形1: 0°-120° -->
+              <div class="sector absolute inset-0 rounded-full cursor-pointer" data-sector="1"
+                style="clip-path: polygon(50% 50%, 100% 50%, 86.6% 13.4%, 13.4% 13.4%, 50% 50%);"></div>
+              <!-- 扇形2: 120°-240° -->
+              <div class="sector absolute inset-0 rounded-full cursor-pointer" data-sector="2"
+                style="clip-path: polygon(50% 50%, 13.4% 13.4%, 0% 50%, 13.4% 86.6%, 50% 50%);"></div>
+              <!-- 扇形3: 240°-360° -->
+              <div class="sector absolute inset-0 rounded-full cursor-pointer" data-sector="3"
+                style="clip-path: polygon(50% 50%, 13.4% 86.6%, 86.6% 86.6%, 100% 50%, 50% 50%);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 介绍文本区域 -->
+        <div class="w-full max-w-lg bg-white p-8 rounded-2xl shadow-lg">
+          <div id="info-display">
+            <h3 class="text-2xl font-bold text-primary mb-4" id="info-title">网站主要部分</h3>
+            <p class="text-gray-700 leading-relaxed" id="info-content">
+              将鼠标悬停在圆形图片的不同扇形区域上，探索溯源农韵的三大支柱：古籍图像、科普知识和文创产品。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 农业古迹图像收录 -->
+  <section id="collections" class="py-20 bg-light">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <span
+          class="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">探索发现</span>
+        <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-6">农业古籍图像收录</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">穿越千年时光，感受古人智慧。我们收录了全国各地珍贵的农业古迹图像，带您领略中华农耕文明的辉煌历史。</p>
+      </div>
+
+      <!-- 分类筛选 -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+
+      </div>
+
+      <!-- 图像网格 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 图像卡片 1 -->
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+            <img src="图像/御制耕织图.jpeg" alt="御制耕织图"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-accent font-medium mb-2">古代农书</span>
+            <h3 class="text-white text-xl font-bold mb-2">御制耕织图</h3>
+            <p class="text-white/90 mb-4">清代康熙皇帝敕令绘制，以图文并茂的形式详细记录了古代农耕和纺织技术，是中国古代农业科技的重要文献。</p>
+            <a href="gallery.html" class="inline-block">
+              <button
+                class="bg-accent/90 hover:bg-accent text-white px-4 py-2 rounded-full self-start transition-all duration-300 transform hover:scale-105">
+                查看详情
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- 图像卡片 2 -->
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+            <img src="图像/耕织图.两卷.传.元.程棨.摹.楼璹作.超清.赛克勒美术馆藏_24.jpg" alt="耕织图"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-accent font-medium mb-2">农事图谱</span>
+            <h3 class="text-white text-xl font-bold mb-2">楼璹耕织图</h3>
+            <p class="text-white/90 mb-4">南宋楼璹所作，系统描绘了从耕种到收获的完整农业生产过程，是中国古代农业绘画的代表作。</p>
+            <a href="gallery.html" class="inline-block">
+              <button
+                class="bg-accent/90 hover:bg-accent text-white px-4 py-2 rounded-full self-start transition-all duration-300 transform hover:scale-105">
+                查看详情
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- 图像卡片 3 -->
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+            <img src="图像/新编类要图注本草.jpeg" alt="新编类要图注本草"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-accent font-medium mb-2">本草典籍</span>
+            <h3 class="text-white text-xl font-bold mb-2">新编类要图注本草</h3>
+            <p class="text-white/90 mb-4">古代重要的药物学著作，详细记载了各种药用植物的形态特征和药用价值，体现了中医药学的深厚底蕴。</p>
+            <a href="gallery.html" class="inline-block">
+              <button
+                class="bg-accent/90 hover:bg-accent text-white px-4 py-2 rounded-full self-start transition-all duration-300 transform hover:scale-105">
+                查看详情
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- 图像卡片 4 -->
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+            <img src="图像/蚕桑萃编.十五卷.清.卫杰编.清光绪二十五年刊本_323.jpg" alt="蚕桑萃编"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-accent font-medium mb-2">蚕桑技术</span>
+            <h3 class="text-white text-xl font-bold mb-2">蚕桑萃编</h3>
+            <p class="text-white/90 mb-4">清代卫杰编纂的蚕桑专业著作，系统总结了古代蚕桑养殖和丝织技术，是中国传统手工业的重要文献。</p>
+            <a href="gallery.html" class="inline-block">
+              <button
+                class="bg-accent/90 hover:bg-accent text-white px-4 py-2 rounded-full self-start transition-all duration-300 transform hover:scale-105">
+                查看详情
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- 图像卡片 5 -->
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+            <img src="图像/古今图书集成图纂.jpeg" alt="古今图书集成图纂"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-accent font-medium mb-2">类书典籍</span>
+            <h3 class="text-white text-xl font-bold mb-2">古今图书集成图纂</h3>
+            <p class="text-white/90 mb-4">清代大型类书，汇集了古代各类图书中的图谱资料，是研究中国古代科技文化的重要参考文献。</p>
+            <a href="gallery.html" class="inline-block">
+              <button
+                class="bg-accent/90 hover:bg-accent text-white px-4 py-2 rounded-full self-start transition-all duration-300 transform hover:scale-105">
+                查看详情
+              </button>
+            </a>
+          </div>
+        </div>
+
+        <!-- 图像卡片 6 -->
+        <div
+          class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="aspect-w-4 aspect-h-3 overflow-hidden">
+            <img src="图像/新刻四民便览万书萃锦.三十六卷.明.赵植吾编.明万历时期詹林我刊本_431.jpg" alt="新刻四民便览万书萃锦"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6">
+            <span class="text-accent font-medium mb-2">百科全书</span>
+            <h3 class="text-white text-xl font-bold mb-2">新刻四民便览万书萃锦</h3>
+            <p class="text-white/90 mb-4">明代赵植吾编纂的综合性类书，万历时期詹林我刊本，汇集了当时各类实用知识和生活百科，是研究明代社会文化的重要文献。</p>
+            <a href="gallery.html" class="inline-block">
+              <button
+                class="bg-accent/90 hover:bg-accent text-white px-4 py-2 rounded-full self-start transition-all duration-300 transform hover:scale-105">
+                查看详情
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 查看更多按钮 -->
+      <div class="text-center mt-12">
+        <a href="gallery.html" class="inline-block">
+          <button
+            class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+            查看详情 <i class="fa fa-arrow-right ml-2"></i>
+          </button>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 南京六大博物馆 -->
+  <section id="science" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <span
+          class="inline-block px-4 py-1 rounded-full bg-secondary/10 text-secondary font-medium text-sm mb-4">文化之旅</span>
+        <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-6">南京六大博物馆</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">探索南京丰富的历史文化底蕴，感受六朝古都的深厚文化积淀。</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- 左侧简介区域 -->
+        <div class="lg:w-1/2 bg-light rounded-2xl p-8 shadow-lg h-fit">
+          <div id="museum-description" class="transition-opacity duration-300">
+            <h3 class="text-2xl font-bold mb-4 text-dark">南京博物院</h3>
+            <p class="text-gray-600 mb-4">南京博物院是中国三大博物馆之一，其前身是1933年蔡元培等倡建的国立中央博物院，是中国创建最早的博物馆、国家一级博物馆。</p>
+            <p class="text-gray-600 mb-4">
+              南京博物院占地13万余平方米，为“一院六馆”格局，包括历史馆、特展馆、数字馆、艺术馆、非遗馆和民国馆。馆藏文物43万余件（套），上至旧石器时代，下迄当代，品类丰富，体系完整。</p>
+            <p class="text-gray-600">南京博物院不仅展示着江苏古代文明的辉煌，也通过各种特展和数字化展示手段，让观众能够深入了解中华文明的发展历程。</p>
+          </div>
+        </div>
+
+        <!-- 右侧图片展示区域 -->
+        <div class="lg:w-1/2 grid grid-cols-2 gap-6">
+          <!-- 南京博物院 -->
+          <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer"
+            onmouseover="updateDescription('南京博物院', '南京博物院是中国三大博物馆之一，其前身是1933年蔡元培等倡建的国立中央博物院，是中国创建最早的博物馆、国家一级博物馆。', '南京博物院占地13万余平方米，为“一院六馆”格局，包括历史馆、特展馆、数字馆、艺术馆、非遗馆和民国馆。馆藏文物43万余件（套），上至旧石器时代，下迄当代，品类丰富，体系完整。', '南京博物院不仅展示着江苏古代文明的辉煌，也通过各种特展和数字化展示手段，让观众能够深入了解中华文明的发展历程。')">
+            <img src="./博物馆/南京博物院.jpg" alt="南京博物院"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+              class="absolute bottom-4 left-4 text-white font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              南京博物院</div>
+          </div>
+
+          <!-- 中国科举博物馆 -->
+          <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer"
+            onmouseover="updateDescription('中国科举博物馆', '中国科举博物馆位于南京市秦淮区夫子庙学宫，是中国唯一一座系统反映中国古代科举制度与科举文化的专题性博物馆。', '博物馆以中国古代科举制度的发展脉络为主线，展示科举制度的历史变迁、文化内涵和深远影响。', '通过丰富的文物展品、多媒体互动和场景复原，观众可以深入了解科举制度对中国古代社会、文化、教育的重要影响。')">
+            <img src="./博物馆/中国科举博物馆.jpg" alt="中国科举博物馆"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+              class="absolute bottom-4 left-4 text-white font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              中国科举博物馆</div>
+          </div>
+
+          <!-- 南京市博物馆（朝天宫） -->
+          <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer"
+            onmouseover="updateDescription('南京市博物馆（朝天宫）', '南京市博物馆位于南京市秦淮区朝天宫，是江南地区现存建筑等级最高、规模最大、保存最为完整的明清官式古建筑群落。', '朝天宫古建筑群为典型明清殿宇式建筑，其建筑风格、布局和色彩都体现了皇家建筑的威严和庄重。', '作为南京市博物馆，朝天宫不仅展示了南京的历史文化，也是研究明清建筑艺术的重要实物资料。')">
+            <img src="./博物馆/南京市博物馆.jpg" alt="南京市博物馆（朝天宫）"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+              class="absolute bottom-4 left-4 text-white font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              南京市博物馆</div>
+          </div>
+
+          <!-- 太平天国历史博物馆 -->
+          <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer"
+            onmouseover="updateDescription('太平天国历史博物馆', '太平天国历史博物馆位于南京市秦淮区瞻园路，是国家设立的唯一太平天国专题历史博物馆。', '博物馆展示了太平天国时期的重要历史事件、人物和文物，反映了这一重大历史事件对中国近代史的影响。', '通过珍贵的文物、历史文献和场景复原，观众可以深入了解太平天国运动的兴衰历程及其历史意义。')">
+            <img src="./博物馆/太平天国历史博物馆.jpg" alt="太平天国历史博物馆"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+              class="absolute bottom-4 left-4 text-white font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              太平天国博物馆</div>
+          </div>
+
+          <!-- 南京云锦博物馆 -->
+          <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer"
+            onmouseover="updateDescription('南京云锦博物馆', '南京云锦博物馆位于南京市建邺区茶亭东街，集中展示了南京云锦织造技艺这一世界级非物质文化遗产。', '博物馆通过实物展示、工艺演示和互动体验，全面介绍云锦的历史发展、织造工艺和艺术价值。', '观众可以近距离观赏云锦织造过程，了解这一传统工艺的精湛技艺和独特魅力。')">
+            <img src="./博物馆/南京云锦博物馆.jpg" alt="南京云锦博物馆"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+              class="absolute bottom-4 left-4 text-white font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              南京云锦博物馆</div>
+          </div>
+
+          <!-- 江宁织造博物馆 -->
+          <div class="relative group overflow-hidden rounded-2xl shadow-lg cursor-pointer"
+            onmouseover="updateDescription('江宁织造博物馆', '江宁织造博物馆位于南京市玄武区长江路，是在江宁织造旧址上建造的一座专题博物馆。', '博物馆展示了江宁织造的历史沿革、工艺技术和文化影响，反映了清代江南丝织业的繁荣景象。', '通过丰富的文物展品和场景复原，观众可以了解江宁织造在清代经济和文化发展中的重要地位。')">
+            <img src="./博物馆/江宁织造博物馆.jpg" alt="江宁织造博物馆"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            </div>
+            <div
+              class="absolute bottom-4 left-4 text-white font-bold text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              江宁织造博物馆</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateDescription(title, para1, para2, para3) {
+      const descriptionDiv = document.getElementById('museum-description');
+
+      // Fade out effect
+      descriptionDiv.style.opacity = 0;
+
+      setTimeout(() => {
+        descriptionDiv.innerHTML = `
+          <h3 class="text-2xl font-bold mb-4 text-dark">${title}</h3>
+          <p class="text-gray-600 mb-4">${para1}</p>
+          <p class="text-gray-600 mb-4">${para2}</p>
+          <p class="text-gray-600">${para3}</p>
+        `;
+
+        // Fade in effect
+        descriptionDiv.style.opacity = 1;
+      }, 300);
+    }
+  </script>
+
+  <!-- 数智转型成果 -->
+  <section class="py-20 bg-primary/5">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <span
+          class="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm mb-4">创新成果</span>
+        <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-dark mb-6">农业古籍数智转型成果</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto text-lg">利用现代数字技术，我们对珍贵的农业古籍进行了深度挖掘和创新转化，让千年农耕智慧焕发新的生机。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 成果卡片 1 -->
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="p-8 text-center">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="fa fa-book text-3xl text-primary"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">古籍图像</h3>
+            <p class="text-gray-600 mb-6">
+              "古籍图像"板块致力于展示珍贵的农业古籍数字化资源，提供高清扫描影像与专业修复版本。用户可在线浏览各类农书、手稿及图谱，感受传统农耕文化的深厚底蕴。我们采用先进技术确保文献的清晰度与完整性，为研究者、文化爱好者提供便捷的查阅平台，助力古籍保护与传承。
+            </p>
+            <a href="gallery.html"
+              class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-300">
+              了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+
+
+
+        <!-- 成果卡片 3 -->
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="p-8 text-center">
+            <div class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="fa fa-flask text-3xl text-accent"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">科普知识</h3>
+            <p class="text-gray-600 mb-6">
+              "科普知识"板块以通俗易懂的方式解读农业古籍中的智慧，将传统农学知识与现代科学相结合。通过图文、视频等多媒体形式，深入浅出地介绍古代农耕技术、农事经验及相关文化背景，让公众在趣味学习中了解中华农业文明的精髓。
+            </p>
+            <a href="science.html"
+              class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-300">
+              了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 新增成果卡片 4 -->
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="p-8 text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="fa fa-shopping-bag text-3xl text-secondary"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">文创产品</h3>
+            <p class="text-gray-600 mb-6">
+              "文创产品"板块将古籍文化元素融入现代设计，打造兼具实用性与艺术性的文化创意产品。每一件作品都承载着传统农耕美学的精髓，旨在让古籍文化走进日常生活，为用户提供独特的文化体验与收藏价值。</p>
+            <a href="products.html"
+              class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-300">
+              了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 技术应用图表 -->
+      <div class="mt-20 bg-white p-8 rounded-2xl shadow-lg">
+        <h3 class="text-2xl font-bold mb-8 text-center">技术应用分布</h3>
+        <div class="h-80">
+          <canvas id="techChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅区域 -->
+  <section class="py-20 bg-primary relative overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <div class="absolute inset-0 bg-primary/80 z-10"></div>
+      <img src="https://picsum.photos/id/1048/1920/1080" alt="背景图" class="w-full h-full object-cover">
+    </div>
+
+    <div class="container mx-auto px-4 relative z-20">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-[clamp(2rem,4vw,3rem)] font-bold text-white mb-6 text-shadow-lg">订阅我们的更新</h2>
+        <p class="text-white/90 text-lg mb-10">获取最新的农业古籍研究成果、古迹发现和文旅活动信息，一起探索中华农耕文明的奥秘。</p>
+
+        <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+          <input type="email" placeholder="输入您的邮箱地址"
+            class="flex-grow px-6 py-4 rounded-full focus:outline-none focus:ring-2 focus:ring-accent">
+          <button type="submit"
+            class="bg-accent hover:bg-accent/90 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+            立即订阅 <i class="fa fa-paper-plane ml-2"></i>
+          </button>
+        </form>
+
+        <p class="text-white/70 text-sm mt-6">我们尊重您的隐私，绝不会向第三方分享您的信息。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-gradient-to-r from-dark to-primary text-white py-12 mt-16 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10">
+      <div class="absolute -top-40 -left-40 w-80 h-80 bg-accent rounded-full mix-blend-multiply filter blur-3xl"></div>
+      <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-vibrant3 rounded-full mix-blend-multiply filter blur-3xl">
+      </div>
+    </div>
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-1">
+          <h3 class="text-xl font-bold mb-4 font-chinese">溯源农韵 智趣文博</h3>
+          <p class="text-white/80 mb-4">探索农业古籍中的智慧，感受传统文化与现代科技的完美融合。</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-white/80 hover:text-accent transition-colors transform hover:scale-110">
+              <i class="fa fa-wechat"></i>
+            </a>
+            <a href="#" class="text-white/80 hover:text-accent transition-colors transform hover:scale-110">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="text-white/80 hover:text-accent transition-colors transform hover:scale-110">
+              <i class="fa fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html"
+                class="text-white/80 hover:text-accent transition-colors hover:translate-x-1 transition-transform">首页</a>
+            </li>
+            <li><a href="gallery.html"
+                class="text-white/80 hover:text-accent transition-colors hover:translate-x-1 transition-transform">古籍图像</a>
+            </li>
+            <li><a href="science.html"
+                class="text-white/80 hover:text-accent transition-colors hover:translate-x-1 transition-transform">科普知识</a>
+            </li>
+            <li><a href="products.html"
+                class="text-white/80 hover:text-accent transition-colors hover:translate-x-1 transition-transform">文创产品</a>
+            </li>
+            <li><a href="index.html#footer"
+                class="text-white/80 hover:text-accent transition-colors hover:translate-x-1 transition-transform">关于我们</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+          <ul class="space-y-2 text-white/80">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker mt-1 mr-2 text-accent"></i>
+              <span>溯源农韵 智趣文博团队</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone mt-1 mr-2 text-accent"></i>
+              <span>+86 10 1234 5678</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-envelope mt-1 mr-2 text-accent"></i>
+              <span>info@agri-heritage.org</span>
+            </li>
+          </ul>
+        </div>
+
+
+      </div>
+
+      <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+        <p>&copy; 2025 溯源农韵 智趣文博. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top"
+    class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 hover:bg-primary/90">
+    <i class="fa fa-angle-up text-xl"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-primary', 'shadow-md');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.remove('bg-primary', 'shadow-md');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+
+    // 移动端菜单
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuToggle.innerHTML = mobileMenu.classList.contains('hidden')
+        ? '<i class="fa fa-bars"></i>'
+        : '<i class="fa fa-times"></i>';
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        // 关闭移动端菜单
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+        }
+
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // 回到顶部按钮
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+        backToTopBtn.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+        backToTopBtn.classList.remove('translate-y-0', 'opacity-100');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // 计数器动画
+    function animateCounter(elementId, target, duration = 2000) {
+      const element = document.getElementById(elementId);
+      const start = 0;
+      const increment = target / (duration / 16);
+      let current = start;
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.textContent = target.toLocaleString();
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current).toLocaleString();
+        }
+      }, 16);
+    }
+
+    // 检测元素是否在视口中
+    function isInViewport(element) {
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.top >= 0 &&
+        rect.left >= 0 &&
+        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+      );
+    }
+
+    // 滚动时检测并启动计数器
+    let countersAnimated = false;
+    window.addEventListener('scroll', () => {
+      if (!countersAnimated && isInViewport(document.getElementById('counter-books'))) {
+        animateCounter('counter-books', 1600000);
+        animateCounter('counter-images', 10000);
+        animateCounter('counter-articles', 300);
+        animateCounter('counter-visitors', 631);
+        countersAnimated = true;
+      }
+    });
+
+    // 技术应用图表
+    window.addEventListener('load', () => {
+      const ctx = document.getElementById('techChart').getContext('2d');
+      const techChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['数字扫描', 'OCR识别', '知识图谱', '3D重建', 'VR/AR', '机器学习', '多语种翻译'],
+          datasets: [{
+            label: '技术应用占比',
+            data: [85, 78, 65, 60, 55, 45, 40],
+            backgroundColor: [
+              'rgba(46, 125, 50, 0.8)',
+              'rgba(46, 125, 50, 0.7)',
+              'rgba(46, 125, 50, 0.6)',
+              'rgba(46, 125, 50, 0.5)',
+              'rgba(46, 125, 50, 0.4)',
+              'rgba(46, 125, 50, 0.3)',
+              'rgba(46, 125, 50, 0.2)'
+            ],
+            borderColor: [
+              'rgba(46, 125, 50, 1)',
+              'rgba(46, 125, 50, 1)',
+              'rgba(46, 125, 50, 1)',
+              'rgba(46, 125, 50, 1)',
+              'rgba(46, 125, 50, 1)',
+              'rgba(46, 125, 50, 1)',
+              'rgba(46, 125, 50, 1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                callback: function (value) {
+                  return value + '%';
+                }
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return `应用占比: ${context.raw}%`;
+                }
+              }
+            }
+          }
+        }
+      });
+    });
+
+    // 轮播图自动切换功能
+    document.addEventListener('DOMContentLoaded', function () {
+      const slides = document.querySelectorAll('.carousel-slide');
+      const indicators = document.querySelectorAll('.carousel-indicator');
+      const prevButton = document.getElementById('prev-slide');
+      const nextButton = document.getElementById('next-slide');
+      let currentIndex = 0;
+      let slideInterval;
+
+      // 初始化轮播定时器
+      function startSlideInterval() {
+        slideInterval = setInterval(nextSlide, 3000);
+      }
+
+      // 切换到下一张幻灯片
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      // 切换到上一张幻灯片
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      // 切换到指定索引的幻灯片
+      function goToSlide(index) {
+        // 清除当前活动状态
+        slides[currentIndex].classList.remove('active');
+        indicators[currentIndex].classList.remove('active');
+
+        // 计算新索引（循环）
+        currentIndex = (index + slides.length) % slides.length;
+
+        // 设置新活动状态
+        slides[currentIndex].classList.add('active');
+        indicators[currentIndex].classList.add('active');
+      }
+
+      // 事件监听器
+      prevButton.addEventListener('click', function () {
+        prevSlide();
+        resetSlideInterval();
+      });
+
+      nextButton.addEventListener('click', function () {
+        nextSlide();
+        resetSlideInterval();
+      });
+
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', function () {
+          goToSlide(index);
+          resetSlideInterval();
+        });
+      });
+
+      // 重置定时器
+      function resetSlideInterval() {
+        clearInterval(slideInterval);
+        startSlideInterval();
+      }
+
+      // 启动轮播
+      startSlideInterval();
+    });
+
+    // 统一的脚本管理
+    document.addEventListener('DOMContentLoaded', function () {
+      // 导航栏滚动效果
+      const navbar = document.getElementById('navbar');
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 100) {
+            navbar.classList.add('bg-gradient-to-r', 'from-dark/90', 'to-primary/90', 'shadow-md');
+          } else {
+            navbar.classList.remove('shadow-md');
+          }
+        });
+      }
+
+      // 移动端菜单
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          const icon = menuToggle.querySelector('i');
+          if (mobileMenu.classList.contains('hidden')) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          } else {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          }
+        });
+      }
+
+      // 平滑滚动
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+
+          if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // 回到顶部按钮
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 300) {
+            backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+            backToTopBtn.classList.add('translate-y-0', 'opacity-100');
+          } else {
+            backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            backToTopBtn.classList.remove('translate-y-0', 'opacity-100');
+          }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      // 计数器动画
+      function animateCounter(element, target, duration = 2000) {
+        const start = 0;
+        const increment = target / (duration / 16);
+        let current = start;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent = target.toLocaleString();
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current).toLocaleString();
+          }
+        }, 16);
+      }
+
+      // 检测元素是否在视口中
+      function isInViewport(element) {
+        const rect = element.getBoundingClientRect();
+        return (
+          rect.top >= 0 &&
+          rect.left >= 0 &&
+          rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+          rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+        );
+      }
+
+      // 滚动时检测并启动计数器
+      let countersAnimated = false;
+      const counterBooks = document.getElementById('counter-books');
+      if (counterBooks) {
+        window.addEventListener('scroll', () => {
+          if (!countersAnimated && isInViewport(counterBooks)) {
+            animateCounter(counterBooks, 1600000);
+            animateCounter(document.getElementById('counter-images'), 10000);
+            animateCounter(document.getElementById('counter-articles'), 300);
+            animateCounter(document.getElementById('counter-visitors'), 631);
+            countersAnimated = true;
+          }
+        });
+      }
+
+      // 搜索功能
+      const searchData = [
+        { title: "古籍图像", category: "古籍图像", description: "珍贵的农业古籍数字化资源，高清扫描影像与专业修复版本", url: "gallery.html" },
+        { title: "科普知识", category: "科普知识", description: "解读农业古籍中的智慧，传统农学知识与现代科学相结合", url: "science.html" },
+        { title: "文创产品", category: "文创产品", description: "古籍文化元素融入现代设计，打造文化创意产品", url: "products.html" },
+        { title: "农业古籍中的科学智慧", category: "科普知识", description: "探索古代农书中的科学原理和技术应用", url: "science.html#ancient-wisdom" },
+        { title: "传统农耕技术", category: "科普知识", description: "古代农耕技术的现代解读和应用", url: "science.html#farming-tech" },
+        { title: "古籍数字化", category: "古籍图像", description: "古籍数字化保护与传承技术", url: "gallery.html#digitalization" },
+        { title: "文化衍生品", category: "文创产品", description: "基于古籍文化的创意产品设计", url: "products.html#cultural-items" },
+        { title: "农书收藏", category: "古籍图像", description: "各类农书、手稿及图谱的数字化收藏", url: "gallery.html#book-collection" },
+        { title: "齐民要术", category: "古籍图像", description: "北魏贾思勰所著综合性农书，中国古代农业科学的集大成之作", url: "gallery.html#qimin" },
+        { title: "农政全书", category: "古籍图像", description: "明代徐光启编撰的大型农书，系统总结中国传统农业技术", url: "gallery.html#nongzheng" },
+        { title: "天工开物", category: "古籍图像", description: "明代宋应星所著科技著作，详细记录古代手工业生产技术", url: "gallery.html#tiangong" },
+        { title: "本草纲目", category: "古籍图像", description: "明代李时珍编撰的药物学巨著，中医药学的经典之作", url: "gallery.html#bencao" },
+        { title: "农桑辑要", category: "古籍图像", description: "元代官方农书，系统总结农桑生产技术与管理经验", url: "gallery.html#nongsang" },
+        { title: "AR互动", category: "科普知识", description: "增强现实技术展示古代农具和农业场景，沉浸式学习体验", url: "science.html#ar-interactive" },
+        { title: "小程序", category: "功能类", description: "移动端小程序应用，便捷访问农业文化遗产数字资源", url: "qrcodes.html#miniprogram" },
+        { title: "二维码", category: "功能类", description: "扫码访问功能，快速连接到各平台农业文化遗产内容", url: "qrcodes.html#qrcode" }
+      ];
+
+      function performSearch(query, resultsContainer) {
+        if (!query.trim()) {
+          resultsContainer.innerHTML = '';
+          resultsContainer.classList.add('hidden');
+          return;
+        }
+
+        const results = searchData.filter(item =>
+          item.title.toLowerCase().includes(query.toLowerCase()) ||
+          item.category.toLowerCase().includes(query.toLowerCase()) ||
+          item.description.toLowerCase().includes(query.toLowerCase())
+        );
+
+        if (results.length === 0) {
+          resultsContainer.innerHTML = '<div class="text-gray-500 text-center py-4">未找到相关结果</div>';
+        } else {
+          resultsContainer.innerHTML = results.map(item => `
+            <div class="border-b border-gray-200 py-3 hover:bg-gray-50 cursor-pointer transition-colors" onclick="window.location.href='${item.url}'">
+              <div class="flex items-start space-x-3">
+                <div class="flex-shrink-0 w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center">
+                  <i class="fa fa-${getCategoryIcon(item.category)} text-accent text-sm"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h4 class="text-sm font-medium text-gray-900 truncate">${item.title}</h4>
+                  <p class="text-xs text-gray-500 mt-1">${item.description}</p>
+                  <span class="inline-block mt-1 px-2 py-1 text-xs bg-accent/20 text-accent rounded-full">${item.category}</span>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+        resultsContainer.classList.remove('hidden');
+      }
+
+      function getCategoryIcon(category) {
+        const icons = {
+          '古籍图像': 'book',
+          '科普知识': 'flask',
+          '文创产品': 'shopping-bag',
+          '功能类': 'mobile'
+        };
+        return icons[category] || 'search';
+      }
+
+      // 桌面端搜索功能
+      const desktopSearchBtn = document.getElementById('desktop-search-btn');
+      const desktopSearchBox = document.getElementById('desktop-search-box');
+      const desktopSearchInput = document.getElementById('desktop-search-input');
+      const desktopSearchSubmit = document.getElementById('desktop-search-submit');
+      const desktopSearchResults = document.getElementById('desktop-search-results');
+
+      if (desktopSearchBtn && desktopSearchBox) {
+        desktopSearchBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          desktopSearchBox.classList.toggle('hidden');
+          if (!desktopSearchBox.classList.contains('hidden')) {
+            desktopSearchInput.focus();
+          }
+        });
+
+        desktopSearchInput.addEventListener('input', (e) => {
+          performSearch(e.target.value, desktopSearchResults);
+        });
+
+        desktopSearchSubmit.addEventListener('click', () => {
+          performSearch(desktopSearchInput.value, desktopSearchResults);
+        });
+
+        desktopSearchInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            performSearch(e.target.value, desktopSearchResults);
+          }
+        });
+      }
+
+      // 移动端搜索功能
+      const mobileSearchInput = document.getElementById('mobile-search-input');
+      const mobileSearchSubmit = document.getElementById('mobile-search-submit');
+      const mobileSearchResults = document.getElementById('mobile-search-results');
+
+      if (mobileSearchInput && mobileSearchSubmit) {
+        mobileSearchInput.addEventListener('input', (e) => {
+          performSearch(e.target.value, mobileSearchResults);
+        });
+
+        mobileSearchSubmit.addEventListener('click', () => {
+          performSearch(mobileSearchInput.value, mobileSearchResults);
+        });
+
+        mobileSearchInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            performSearch(e.target.value, mobileSearchResults);
+          }
+        });
+      }
+
+      // 点击外部关闭搜索框
+      document.addEventListener('click', (e) => {
+        if (desktopSearchBox && !desktopSearchBox.contains(e.target) && !desktopSearchBtn.contains(e.target)) {
+          desktopSearchBox.classList.add('hidden');
+        }
+        if (mobileSearchResults && !mobileSearchResults.contains(e.target) && !mobileSearchInput.contains(e.target)) {
+          mobileSearchResults.classList.add('hidden');
+        }
+      });
+
+      // 动态圆形交互效果
+      const circleContainer = document.getElementById('circle-container');
+      if (circleContainer) {
+        const sectors = document.querySelectorAll('.sector');
+        const infoTitle = document.getElementById('info-title');
+        const infoContent = document.getElementById('info-content');
+        const sectorInfo = {
+          1: { title: "古籍图像", content: "“古籍图像”板块致力于展示珍贵的农业古籍数字化资源，提供高清扫描影像与专业修复版本。用户可在线浏览各类农书、手稿及图谱，感受传统农耕文化的深厚底蕴。我们采用先进技术确保文献的清晰度与完整性，为研究者、文化爱好者提供便捷的查阅平台，助力古籍保护与传承。" },
+          2: { title: "科普知识", content: "“科普知识”板块以通俗易懂的方式解读农业古籍中的智慧，将传统农学知识与现代科学相结合。通过图文、视频等多媒体形式，深入浅出地介绍古代农耕技术、农事经验及相关文化背景，让公众在趣味学习中了解中华农业文明的精髓。" },
+          3: { title: "文创产品", content: "“文创产品”板块将古籍文化元素融入现代设计，打造兼具实用性与艺术性的文化创意产品。每一件作品都承载着传统农耕美学的精髓，旨在让古籍文化走进日常生活，为用户提供独特的文化体验与收藏价值。" }
+        };
+        sectors.forEach(sector => {
+          sector.addEventListener('mouseenter', function () {
+            const sectorNum = this.getAttribute('data-sector');
+            const rotation = (sectorNum - 1) * (-120);
+            circleContainer.style.transform = `rotate(${rotation}deg)`;
+            if (sectorInfo[sectorNum]) {
+              infoTitle.textContent = sectorInfo[sectorNum].title;
+              infoContent.textContent = sectorInfo[sectorNum].content;
+            }
+          });
+        });
+      }
+    });
+
+    // 页面完全加载后运行的脚本
+    window.addEventListener('load', () => {
+      // 初始化AOS
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: false,
+        mirror: true
+      });
+
+      // 初始化粒子效果
+      if (document.getElementById('particles-js')) {
+        particlesJS('particles-js', {
+          particles: {
+            number: { value: 80, density: { enable: true, value_area: 800 } },
+            color: { value: '#2e7d32' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false } },
+            size: { value: 3, random: true, anim: { enable: true, speed: 2, size_min: 0.1, sync: false } },
+            line_linked: { enable: true, distance: 150, color: '#2e7d32', opacity: 0.4, width: 1 },
+            move: { enable: true, speed: 1, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false, attract: { enable: false } }
+          },
+          interactivity: {
+            detect_on: 'canvas',
+            events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true },
+            modes: {
+              grab: { distance: 140, line_linked: { opacity: 1 } },
+              push: { particles_nb: 4 }
+            }
+          },
+          retina_detect: true
+        });
+      }
+
+      // 技术应用图表
+      const ctx = document.getElementById('techChart')?.getContext('2d');
+      if (ctx) {
+        const existingChart = Chart.getChart(ctx);
+        if (existingChart) {
+          existingChart.destroy();
+        }
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['数字扫描', 'OCR识别', '知识图谱', '3D重建', 'VR/AR', '机器学习', '多语种翻译'],
+            datasets: [{
+              label: '技术应用占比',
+              data: [85, 78, 65, 60, 55, 45, 40],
+              backgroundColor: 'rgba(46, 125, 50, 0.6)',
+              borderColor: 'rgba(46, 125, 50, 1)',
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + '%' } } },
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (c) => `应用占比: ${c.raw}%` } }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
